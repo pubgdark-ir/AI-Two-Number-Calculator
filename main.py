@@ -1,4 +1,3 @@
-
 """رابط خط فرمان؛ دریافت ورودی و نمایش نتیجه."""
 
 from calculator import calculate, OPERATIONS
