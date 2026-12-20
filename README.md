@@ -1,84 +1,60 @@
-# AI Two-Number Calculator
+# ماشین‌حساب دو عددی هوشمند | نسخه توسعه‌یافته
 
-A small command-line project that demonstrates an AI agent using a calculator tool to add two numbers.
+این مخزن ادامه همان پروژه ماشین‌حساب دو عددی است. توسعه‌ها به شش مرحله قابل بررسی تقسیم شده‌اند و محل تغییر کدها در مستندات توضیح داده شده است.
 
-## Important
-- The agent needs an API key for an OpenAI-compatible Chat Completions API.
-- Never commit API keys to GitHub.
-- This project is a learning starter. Complete and verify each stage on your own computer, then update the documentation with what actually happened.
+## امکانات
+- جمع، تفریق، ضرب و تقسیم دو عدد
+- اعتبارسنجی ورودی‌ها و جلوگیری از تقسیم بر صفر
+- رابط خط فرمان با منوی فارسی
+- حالت اختیاری عامل هوش مصنوعی برای توضیح نتیجه؛ محاسبه واقعی در پایتون انجام می‌شود
+- آزمون‌های خودکار آفلاین برای منطق محاسبات و رفتار عامل
 
-## Requirements
-- Python 3.8+
-- Internet access for the AI-agent mode
-- An API key and a compatible API endpoint/model
+## نیازمندی و اجرا
+Python 3.8 یا جدیدتر کافی است. برای عملیات عادی اینترنت یا کلید API لازم نیست.
 
-## Run
-1. Open Command Prompt in this folder.
-2. Set your API key for the current CMD window:
-
-   `set OPENAI_API_KEY=your_api_key_here`
-
-3. (Optional) Set the API endpoint and model if your provider requires it:
-
-   `set OPENAI_BASE_URL=https://api.openai.com/v1`
-
-   `set OPENAI_MODEL=gpt-4o-mini`
-
-4. Run:
-
-   `python main.py`
-
-If no API key is configured, the program explains how to configure it; it does not pretend that an AI agent ran.
-
-## Git workflow
-After verifying a stage, use:
-- `git status`
-- `git add .`
-- `git commit -m "Describe the completed stage"`
-
-Push to GitHub only after creating your own empty repository and configuring its remote.
-# ماشین حساب دو عدد با کمک هوش مصنوعی
-
-## معرفی پروژه
-این پروژه یک برنامه ساده با زبان پایتون است که دو عدد را دریافت کرده و حاصل جمع آن‌ها را محاسبه می‌کند.
-
-همچنین امکان استفاده از یک عامل هوش مصنوعی (AI Agent) برای انجام محاسبه از طریق ابزار فراخوانی (Tool Calling) در پروژه در نظر گرفته شده است.
-
-## امکانات پروژه
-- دریافت دو عدد از کاربر
-- محاسبه جمع دو عدد
-- اجرای محاسبه به‌صورت محلی
-- امکان استفاده از عامل هوش مصنوعی
-- استفاده از تست‌های خودکار
-- مستندات مراحل توسعه پروژه
-
-## ساختار فایل‌ها
-- main.py: فایل اصلی اجرای برنامه
-- calculator.py: تابع محاسبه جمع
-- agent.py: کد اتصال عامل هوش مصنوعی
-- tests/: پوشه تست‌های برنامه
-- docs/: مستندات مراحل پروژه
-- README.md: معرفی پروژه
-
-## پیش‌نیازها
-- نصب Python نسخه 3.8 یا بالاتر
-
-## روش اجرا
-در محیط خط فرمان وارد پوشه پروژه شوید و دستور زیر را اجرا کنید:
-
+```cmd
 python main.py
+```
 
-سپس دو عدد وارد کرده و گزینه محاسبه محلی را انتخاب کنید.
+## اجرای آزمون‌ها
+از پوشه اصلی پروژه اجرا کنید:
 
-## اجرای تست‌ها
-برای اجرای تست‌های خودکار از دستور زیر استفاده کنید:
+```cmd
+python -m unittest discover -s tests -v
+```
 
-python -m unittest discover -s tests
+## حالت اختیاری هوش مصنوعی
+این حالت فقط در صورت داشتن دسترسی مجاز به یک سرویس سازگار با قالب OpenAI و مدلی با قابلیت tool calling کار می‌کند. نمونه تنظیم در Windows CMD:
 
-## وضعیت پروژه
-بخش ماشین حساب محلی پیاده‌سازی و با موفقیت آزمایش شده است.
+```cmd
+set OPENAI_API_KEY=کلید-شخصی-شما
+set OPENAI_BASE_URL=https://api.openai.com/v1
+set OPENAI_MODEL=gpt-4o-mini
+python main.py
+```
 
-بخش عامل هوش مصنوعی نیز پیاده‌سازی شده است، اما اجرای آن به کلید API معتبر و اتصال اینترنت نیاز دارد.
+آدرس و نام مدل باید مطابق ارائه‌دهنده انتخابی باشند. کلید را در کد، GitHub، تصویر صفحه یا پیام عمومی قرار ندهید. ممکن است استفاده از API هزینه داشته باشد. تست‌های خودکار این پروژه آفلاین‌اند و موفقیت اتصال خارجی را اثبات نمی‌کنند. خطای 403 یعنی ارائه‌دهنده یا سیاست دسترسی درخواست را رد کرده است.
 
-## توسعه‌دهنده
-این پروژه با زبان Python و با هدف آموزش مراحل توسعه، تست و مستندسازی نرم‌افزار تهیه شده است.
+## ساختار پروژه
+```text
+AI-Two-Number-Calculator/
+|-- main.py
+|-- calculator.py
+|-- agent.py
+|-- README.md
+|-- CHANGELOG.md
+|-- docs/
+|   |-- 01-project-structure.md
+|   |-- 02-calculator-core.md
+|   |-- 03-command-line-interface.md
+|   |-- 04-ai-agent.md
+|   |-- 05-testing-and-debugging.md
+|   `-- 06-release-checklist.md
+`-- tests/
+    |-- __init__.py
+    |-- test_calculator.py
+    `-- test_agent.py
+```
+
+## روش توسعه و تحویل
+هر مرحله مستند شده و می‌تواند جداگانه commit شود. ترتیب پیشنهادی در `docs/06-release-checklist.md` آمده است. فایل‌ها و قابلیت‌های پروژه قبلی حذف نشده‌اند؛ هسته ماشین‌حساب توسعه یافته است.
