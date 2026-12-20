@@ -1,5 +1,6 @@
 
 """رابط خط فرمان؛ دریافت ورودی و نمایش نتیجه."""
+
 from calculator import calculate, OPERATIONS
 from agent import run_agent
 
@@ -34,10 +35,11 @@ def show_menu():
 
 
 def choose_ai_operation():
-    """برای حالت AI، نوع عملیات را صریحاً از کاربر می‌پرسد."""
+    """برای حالت AI، نوع عملیات را از کاربر می‌پرسد."""
     print("\nنوع عملیات برای عامل هوش مصنوعی:")
     for key, operation in MENU_OPERATIONS.items():
         print("{0}) {1}".format(key, OPERATIONS[operation]))
+
     while True:
         choice = input("انتخاب عملیات (1 تا 4): ").strip()
         if choice in MENU_OPERATIONS:
@@ -47,7 +49,8 @@ def choose_ai_operation():
 
 def main():
     """چرخه اصلی برنامه."""
-    print("ماشین‌حساب دو عددی - نسخه توسعه‌یافته")
+    print("Smart Calculator - ماشین‌حساب هوشمند چهارعملیاتی")
+
     while True:
         show_menu()
         choice = input("انتخاب شما: ").strip()
@@ -55,24 +58,38 @@ def main():
         if choice == "0":
             print("برنامه پایان یافت.")
             break
+
         if choice not in MENU_OPERATIONS and choice != "5":
             print("گزینه نامعتبر است.")
             continue
 
-        operation = choose_ai_operation() if choice == "5" else MENU_OPERATIONS[choice]
+        operation = (
+            choose_ai_operation()
+            if choice == "5"
+            else MENU_OPERATIONS[choice]
+        )
+
         first = read_number("عدد اول: ")
         second = read_number("عدد دوم: ")
 
         if choice == "5":
             try:
-                print("پاسخ عامل هوش مصنوعی:", run_agent(first, second, operation))
+                print(
+                    "پاسخ عامل هوش مصنوعی:",
+                    run_agent(first, second, operation)
+                )
             except RuntimeError as exc:
                 print("عامل هوش مصنوعی اجرا نشد:", exc)
             continue
 
         try:
             result = calculate(first, second, operation)
-            print("نتیجه {0}: {1}".format(OPERATIONS[operation], result))
+            print(
+                "نتیجه {0}: {1}".format(
+                    OPERATIONS[operation],
+                    result
+                )
+            )
         except (TypeError, ValueError, ZeroDivisionError) as exc:
             print("خطای محاسبه:", exc)
 
