@@ -29,7 +29,6 @@ def subtract(a, b):
     _validate_numbers(a, b)
     return a - b
 
-
 def multiply(a, b):
     """دو عدد را در هم ضرب می‌کند."""
     _validate_numbers(a, b)
